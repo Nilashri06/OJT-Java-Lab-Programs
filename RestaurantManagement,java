@@ -1,0 +1,162 @@
+package dec3;
+/*Problem Statement
+Develop a Restaurant Management System using Java. The application should allow customers to select food items, place orders, calculate bills, and exit the application.
+========== RESTAURANT MANAGEMENT SYSTEM ==========
+
+1. Display Food Menu
+2. Place Food Order
+3. Calculate Total Bill
+4. Apply Discount
+5. Cancel Order
+6. Exit
+
+Enter Your Choice:*/
+import java.util.Scanner;
+
+public class restuarantmanagement {
+	Scanner sc=new Scanner(System.in);
+	int fid,quantity;
+	String type,fname;
+	 double price=0;
+	 double totalbill=0;
+	 double amnt=0;
+	 void displaymenu() {
+
+		    System.out.println("\n===== RESTAURANT MENU =====");
+
+		    System.out.println("ID   Name           Type          Price       Quantity");
+
+		    System.out.println("1.   Pizza          Fast Food     200         6 slices");
+
+		    System.out.println("2.   Burger         Fast Food     120         1 piece");
+
+		    System.out.println("3.   Pasta          Italian       180         1 plate");
+
+		    System.out.println("4.   Sandwich       Snacks        90          2 pieces");
+
+		    System.out.println("5.   Garlic Bread   Snacks        119         6 pieces");
+		}
+	void placeorder() {
+		System.out.println("Enter the id of food:");
+		fid=sc.nextInt();
+		System.out.println("Enter the food quantity:");
+		quantity=sc.nextInt();
+		if(fid==1) {
+			fname="Pizza";
+			type="Fast Food";
+			price=200;
+		}
+		else if(fid==2) {
+			fname="Burger";
+			type="Fast Food";
+			price=120;
+		}
+		else if(fid==3) {
+			fname="Pasta";
+			type="Italian";
+			price=180;
+
+		}
+		else if(fid==4) {
+			fname="Sandwich";
+			type="Snacks";
+			price=90;
+
+		}
+		else if(fid==5) {
+			fname="Garlic Bread";
+			type="Snacks";
+			price=119;
+		}
+		else {
+			System.out.println("Invalid ID");
+			return;
+		}
+		amnt = price * quantity;
+        totalbill = totalbill + amnt;
+        System.out.println("Order Added Successfully!");
+		}
+	void calculatebill() {
+		System.out.println("Total Bill: Rs"+totalbill);
+	}
+	void discount() {
+    double discount = 0;
+    double finalbill = 0;
+    System.out.println("Discount available above Rs.500");
+    if(totalbill >= 500) {
+
+        discount = totalbill * 10 / 100;
+
+        finalbill = totalbill - discount;
+
+        System.out.println("Discount Applied: Rs." + discount);
+        System.out.println("Final Bill: Rs." + finalbill);
+
+    }
+    else {
+
+        System.out.println("No Discount Applied");
+        System.out.println("Your Total Bill: Rs." + totalbill);
+    
+    }
+}
+ void cancelorder() {
+	 totalbill = 0;
+     amnt = 0;
+	 System.out.println("Your order has been cancelled successfully!");
+	 System.out.println("Total Bill: Rs." + totalbill);
+ }
+	
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		/*
+		 Problem Statement
+Develop a Restaurant Management System using Java. 
+The application should allow customers to select food items, place orders,
+ calculate bills, and exit the application
+ ========== RESTAURANT MANAGEMENT SYSTEM ==========
+
+1. Display Food Menu
+2. Place Food Order
+3. Calculate Total Bill
+4. Apply Discount
+5. Cancel Order
+6. Exit*/
+		int ch = 0;
+		restuarantmanagement rm=new restuarantmanagement();
+		do {
+			System.out.println("========== RESTAURANT MANAGEMENT SYSTEM ==========");
+			System.out.println("1. Display Food Menu ");
+			System.out.println("2. Place Food Order");
+			System.out.println("3. Calculate Total Bill");
+			System.out.println("4. Apply Discount");
+			System.out.println("5. Cancel Order");
+			System.out.println("6.Exit");
+			System.out.println("Enter Your choice:");
+			 ch=sc.nextInt();
+			 switch(ch) {
+			 case 1:
+				 rm.displaymenu();
+				break;
+			 case 2:
+				 rm.placeorder();
+				break;
+			 case 3:
+				 rm.calculatebill();
+				 break;
+			 case 4:
+				 rm.discount();
+				break;
+			 case 5:
+				 rm.cancelorder();
+					break;
+			 case 6:
+				 System.out.println("Bye Bye");
+				break;
+			default:
+				System.out.println("Wrong choice!!!");
+			 }
+		}
+		while(ch!=6);
+
+}}
